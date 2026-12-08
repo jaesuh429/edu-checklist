@@ -1,14 +1,10 @@
 "use client";
 
 export const PREP_ITEMS = [
-  { key: "claude_paid", label: "클로드 유료결제", shortLabel: "클로드 결제" },
-  {
-    key: "claude_app_installed",
-    label: "윈도우용 클로드앱설치",
-    shortLabel: "윈도우 앱",
-  },
-  { key: "github_joined", label: "GitHub회원가입", shortLabel: "GitHub" },
-  { key: "vercel_joined", label: "Vercel회원가입", shortLabel: "Vercel" },
+  { key: "claude_paid", label: "클로드 유료결제" },
+  { key: "claude_app_installed", label: "윈도우용 클로드앱설치" },
+  { key: "github_joined", label: "GitHub회원가입" },
+  { key: "vercel_joined", label: "Vercel회원가입" },
 ];
 
 export default function SummaryCards({ participants }) {
@@ -62,8 +58,8 @@ export default function SummaryCards({ participants }) {
           key={stat.key}
           className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
         >
-          <div className="flex items-center justify-between gap-1">
-            <span className="truncate text-xs font-semibold text-slate-600" title={stat.label}>
+          <div className="flex items-start justify-between gap-1.5">
+            <span className="break-keep text-xs font-semibold leading-snug text-slate-600">
               {stat.label}
             </span>
             <span className="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">

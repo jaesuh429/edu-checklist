@@ -181,13 +181,13 @@ export default function ParticipantRow({
                     disabled={saving}
                     onClick={() => onUpdateField(participant, item.key, !checked)}
                     aria-pressed={checked}
-                    className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-all active:scale-[0.98] lg:w-24 lg:justify-center lg:px-2.5 lg:py-1.5 ${
+                    className={`flex w-full items-center justify-between gap-1.5 rounded-xl border px-2.5 py-2 text-left text-[11px] font-semibold leading-tight transition-all active:scale-[0.98] sm:px-3 sm:text-xs lg:w-24 lg:justify-center lg:px-2.5 lg:py-1.5 ${
                       checked
                         ? "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
                         : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
                     } ${saving ? "opacity-60" : ""}`}
                   >
-                    <span className="truncate lg:hidden">{item.shortLabel}</span>
+                    <span className="break-keep lg:hidden">{item.label}</span>
                     <span className="inline-flex shrink-0 items-center gap-1">
                       {checked ? (
                         <>
@@ -204,13 +204,13 @@ export default function ParticipantRow({
                   </button>
                 ) : (
                   <div
-                    className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs font-medium lg:w-20 lg:justify-center lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 ${
+                    className={`flex w-full items-center justify-between gap-1.5 rounded-xl border px-2.5 py-2 text-[11px] font-medium leading-tight sm:px-3 sm:text-xs lg:w-20 lg:justify-center lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 ${
                       checked
                         ? "border-emerald-100 bg-emerald-50/60 text-emerald-700"
                         : "border-slate-100 bg-slate-50 text-slate-400"
                     }`}
                   >
-                    <span className="truncate lg:hidden">{item.shortLabel}</span>
+                    <span className="break-keep lg:hidden">{item.label}</span>
                     <span
                       className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                         checked
