@@ -7,6 +7,8 @@ import ParticipantRow from "./ParticipantRow";
 import SummaryCards, { PREP_ITEMS } from "./SummaryCards";
 
 const FILTER_OPTIONS = ["전체", "참석", "미정"];
+const compareByName = (a, b) =>
+  (a.name ?? "").localeCompare(b.name ?? "", "ko");
 
 export default function ChecklistApp() {
   const [participants, setParticipants] = useState([]);
@@ -55,14 +57,14 @@ export default function ChecklistApp() {
     const { data, error } = await supabase
       .from("edu_checklists")
       .select("*")
-      .order("id", { ascending: true });
+      .order("name", { ascending: true });
 
     if (error) {
       setErrorMsg(
         `데이터를 불러오지 못했습니다: ${error.message}`
       );
     } else {
-      setParticipants(data || []);
+      setParticipants([...(data || [])].sort(compareByName));
     }
 
     setLoading(false);
@@ -85,12 +87,14 @@ export default function ChecklistApp() {
         (payload) => {
           if (payload.eventType === "UPDATE" && payload.new) {
             setParticipants((prev) =>
-              prev.map((row) => (row.id === payload.new.id ? payload.new : row))
+              prev
+                .map((row) => (row.id === payload.new.id ? payload.new : row))
+                .sort(compareByName)
             );
           } else if (payload.eventType === "INSERT" && payload.new) {
             setParticipants((prev) => {
               if (prev.some((row) => row.id === payload.new.id)) return prev;
-              return [...prev, payload.new].sort((a, b) => a.id - b.id);
+              return [...prev, payload.new].sort(compareByName);
             });
           } else if (payload.eventType === "DELETE" && payload.old) {
             setParticipants((prev) =>
